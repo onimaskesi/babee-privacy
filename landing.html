@@ -2,6 +2,15 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <script>
+    // Tarayıcı dili destekleniyorsa o dilin sayfasını aç; ?lang=en İngilizcede tutar.
+    (function () {
+        if (new URLSearchParams(location.search).get('lang') === 'en') return;
+        var pages = { tr: 'landing-tr.html', hi: 'landing-hi.html', uk: 'landing-uk.html', pt: 'landing-pt.html', id: 'landing-id.html', ko: 'landing-ko.html' };
+        var page = pages[(navigator.language || '').slice(0, 2).toLowerCase()];
+        if (page) location.replace(page + location.hash);
+    })();
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Babee - AI-powered personalized baby care assistant. Get 24/7 support, daily tips, and smart notifications for your parenting journey.">
     <title>Babee | Your AI Parenting Companion</title>
@@ -446,12 +455,25 @@
             .language-switch { top: 10px; right: 10px; padding: 6px; }
             .language-switch a { padding: 8px 16px; font-size: 13px; }
         }
+        /* 7 dilli dil seçici */
+        .language-switch { display: flex; flex-wrap: wrap; justify-content: center; }
+        .language-switch a { padding: 8px 12px; }
+        @media (max-width: 768px) {
+            .language-switch { position: absolute; left: 10px; right: 10px; padding: 4px; }
+            .language-switch a { padding: 7px 9px; font-size: 12px; }
+            .hero { padding-top: 80px; }
+        }
     </style>
 </head>
 <body>
     <div class="language-switch">
-        <a href="landing.html" class="active">EN</a>
+        <a href="landing.html?lang=en" class="active">EN</a>
         <a href="landing-tr.html">TR</a>
+        <a href="landing-hi.html">HI</a>
+        <a href="landing-uk.html">UK</a>
+        <a href="landing-pt.html">PT</a>
+        <a href="landing-id.html">ID</a>
+        <a href="landing-ko.html">KO</a>
     </div>
 
     <div class="bg-shape bg-shape-1"></div>
@@ -472,8 +494,8 @@
             <p class="tagline">Your AI-powered parenting companion<br>24/7 support • Personalized advice • Smart notifications</p>
             
             <div>
-                <a href="https://apps.apple.com/us/app/babee-your-baby-expert/id6754639194" class="cta-button" target="_blank" rel="noopener noreferrer">Download on App Store</a>
-                <a href="https://play.google.com/store/apps/details?id=com.babee" class="cta-button" target="_blank" rel="noopener noreferrer" style="background: linear-gradient(135deg, #34A853, #4285F4);">Get it on Google Play</a>
+                <a href="https://apps.apple.com/app/babee-your-baby-expert/id6754639194" class="cta-button" target="_blank" rel="noopener noreferrer">Download on App Store</a>
+                <a href="https://play.google.com/store/apps/details?id=com.babee&amp;hl=en&amp;referrer=utm_source%3Dlanding%26utm_campaign%3Dlanding-en" class="cta-button" target="_blank" rel="noopener noreferrer" style="background: linear-gradient(135deg, #34A853, #4285F4);">Get it on Google Play</a>
                 <a href="#features" class="cta-button cta-secondary">Learn More</a>
             </div>
 
@@ -569,7 +591,7 @@
                 </div>
                 
                 <div style="text-align: center; margin-top: 48px;">
-                    <a href="https://apps.apple.com/us/app/babee-your-baby-expert/id6754639194" class="cta-button" target="_blank" rel="noopener noreferrer">Start Premium Today</a>
+                    <a href="https://apps.apple.com/app/babee-your-baby-expert/id6754639194" class="cta-button" target="_blank" rel="noopener noreferrer">Start Premium Today</a>
                 </div>
             </div>
         </div>
@@ -601,8 +623,8 @@
         <div class="container">
             <h2>Ready to Transform Your Parenting Journey?</h2>
             <p>Join thousands of parents who trust Babee for personalized baby care support</p>
-            <a href="https://apps.apple.com/us/app/babee-your-baby-expert/id6754639194" class="cta-button" target="_blank" rel="noopener noreferrer">Download on App Store</a>
-            <a href="https://play.google.com/store/apps/details?id=com.babee" class="cta-button" target="_blank" rel="noopener noreferrer" style="background: linear-gradient(135deg, #34A853, #4285F4); margin-left: 10px;">Get it on Google Play</a>
+            <a href="https://apps.apple.com/app/babee-your-baby-expert/id6754639194" class="cta-button" target="_blank" rel="noopener noreferrer">Download on App Store</a>
+            <a href="https://play.google.com/store/apps/details?id=com.babee&amp;hl=en&amp;referrer=utm_source%3Dlanding%26utm_campaign%3Dlanding-en" class="cta-button" target="_blank" rel="noopener noreferrer" style="background: linear-gradient(135deg, #34A853, #4285F4); margin-left: 10px;">Get it on Google Play</a>
         </div>
     </div>
 
